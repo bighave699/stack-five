@@ -188,7 +188,7 @@ function showPlayerFun(id) {
     <ul>${stats.jailGames.map(row => `<li><button class="text-link" data-match="${esc(row.matchId)}">${timeLabel(row.date)} · ${esc(row.map)} ↗</button><span>${row.kill} 杀 ${row.death} 死</span></li>`).join('')}</ul>
   </section>` : ''}
   ${weapons.length ? `<section class="fun-evidence"><h3 class="dialog-subtitle">武器截图</h3>
-    ${weapons.map(sample => `<p><strong>${esc(sample.weapon)}</strong> · ${sample.kills} 杀 · 场均 ${fmt(sample.killsPerMatch,1)} 杀 · 爆头率 ${percent(sample.hs)}</p>
+    ${weapons.map(sample => `<p><strong>${esc(sample.weapon)}</strong> · ${sample.kills} 杀 · 场均 ${fmt(sample.killsPerMatch,1)} 杀${sample.hs != null ? ` · 爆头率 ${percent(sample.hs)}` : ''}${sample.sniperKillsPerRound != null ? ` · 回均狙杀 ${fmt(sample.sniperKillsPerRound,1)}` : ''}</p>
     <p class="table-note">${esc(sample.scope)} · ${esc(sample.account)} · 截图采集于 ${esc(sample.capturedAt)}</p>`).join('')}
   </section>` : ''}`);
 }
