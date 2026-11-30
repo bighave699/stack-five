@@ -163,7 +163,7 @@ main { max-width: 1320px; padding: 30px 28px 0; margin: auto; }
 .tabs small { margin-left: 2px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .match-day { margin: 12px 0 14px; border: 1px solid var(--line); border-radius: 7px; overflow: hidden; }
 .match-day h3 { font-size: 12px; color: var(--muted); background: var(--surface); padding: 7px 12px; margin: 0; font-weight: 660; }
-.match-row { width: 100%; text-align: left; display: grid; grid-template-areas: "time map versus kind arrow"; grid-template-columns: 55px 106px minmax(0,1fr) 68px 12px; gap: 12px; align-items: center; padding: 8px 12px; min-height: 48px; border-top: 1px solid var(--line); background: var(--panel); }
+.match-row { width: 100%; text-align: left; display: grid; grid-template-areas: "time map score roster kind arrow"; grid-template-columns: 55px 106px 66px minmax(0,1fr) 68px 12px; gap: 12px; align-items: center; padding: 8px 12px; min-height: 48px; border-top: 1px solid var(--line); background: var(--panel); }
 .match-row:nth-child(even) { background: var(--panel-alt); }
 .match-row:is(:hover,:focus-visible) { background: #29323f; }
 .match-row:focus-visible { outline-offset: -2px; }
@@ -180,17 +180,18 @@ main { max-width: 1320px; padding: 30px 28px 0; margin: auto; }
 .score-number.tie, .result-label.tie { color: var(--muted); background: #a5afbf14; }
 .win { color: var(--green); }
 .loss { color: var(--red); }
-.match-versus { grid-area: versus; min-width: 0; display: grid; grid-template-columns: minmax(0,1fr) 66px minmax(0,1fr); align-items: center; gap: 4px 10px; }
-.match-team { min-width: 0; display: flex; flex-wrap: wrap; gap: 1px 9px; font-size: 12px; line-height: 1.4; }
-.match-team[data-team="1"] { justify-content: flex-end; text-align: right; }
-.match-team > span { white-space: nowrap; }
-.match-unassigned { grid-column: 1 / -1; text-align: center; color: var(--muted); font-size: 11px; }
+.match-row > .score { grid-area: score; }
+.match-roster { grid-area: roster; display: grid; min-width: 0; gap: 4px; }
+.match-team { display: grid; grid-template-columns: max-content minmax(0,1fr); align-items: baseline; gap: 6px; }
+.match-team-result { display: flex; gap: 4px; align-items: baseline; color: var(--muted); font-size: 11px; }
+.match-team-result small { font: inherit; }
+.match-team-names { min-width: 0; display: flex; flex-wrap: wrap; gap: 2px 9px; font-size: 12px; line-height: 1.4; }
+.match-team-names > span { white-space: nowrap; }
 .match-kind { grid-area: kind; color: var(--muted); font-size: 11px; text-align: right; }
-.match-kind.win { color: var(--green); }
-.match-kind.loss { color: var(--red); }
 .row-arrow { grid-area: arrow; justify-self: end; font-size: 19px; line-height: 1; color: var(--subtle); }
 .compact-groups .match-day:first-child { margin-top: 0; }
-.compact-match { grid-template-areas: "time map arrow" "versus versus versus"; grid-template-columns: 40px minmax(0,1fr) 12px; gap: 4px 8px; padding-block: 7px; }
+.compact-match { grid-template-areas: "time map score roster arrow"; grid-template-columns: 40px 76px 54px minmax(0,1fr) 10px; gap: 7px; padding-block: 7px; }
+.compact-match .match-map { flex-wrap: wrap; gap: 1px 5px; }
 .compact-match .match-kind { display: none; }
 .load-more { margin: 4px auto 0; display: flex; }
 
@@ -304,9 +305,10 @@ dialog::backdrop { background: #0b0d12bb; }
   .stats-table .player-name { gap: 6px; }
   .stats-table .player-name .avatar { width: 26px; height: 26px; font-size: 11px; }
   .player-cards { grid-template-columns: 1fr; }
-  .match-row { grid-template-areas: "time map arrow" "versus versus versus"; grid-template-columns: 40px minmax(0,1fr) 10px; padding: 7px 9px; gap: 5px 7px; }
-  .match-versus { grid-template-columns: minmax(0,1fr) 54px minmax(0,1fr); gap: 4px 7px; }
-  .match-team { gap: 1px 6px; }
+  .match-row { grid-template-areas: "time map score roster arrow"; grid-template-columns: 34px 52px 50px minmax(0,1fr) 8px; padding: 7px; gap: 5px; }
+  .match-row .match-map { flex-direction: column; align-items: start; gap: 1px; }
+  .match-row .match-map strong { max-width: 100%; }
+  .match-team-names { gap: 2px 6px; }
   .match-time { font-size: 11px; }
   .match-kind { display: none; }
   .match-row .score { font-size: 13px; }

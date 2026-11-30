@@ -272,19 +272,29 @@ function gameRow(m, kind, compact = false) {
   const assigned = new Set(sides.flat());
   const teamNames = sides.map(ids => ids.map(who).filter(Boolean).map(p => p.name));
   const unknownNames = official ? m.players.filter(id => !assigned.has(id)).map(who).filter(Boolean).map(p => p.name) : [];
-  const describeSide = (names, index) => `${score[index]} 分${names.length ? '，' + names.join('、') : ''}`;
-  const team = (names, index) => `<span class="match-team" data-team="${index+1}">${names.map(name => `<span>${esc(name)}</span>`).join('')}</span>`;
-  const result = official ? (m.fullScoreboard ? '完整战报' : '个人摘要') : (resultWords[m.result] || '截图');
-  const [left] = scoreOutcomes(...score);
-  const outcome = left === 'tie' ? '平局' : left === 'win' ? '队伍 1 胜' : '队伍 2 胜';
-  const detail = [m.map, ...teamNames.map(describeSide), ...(unknownNames.length ? ['队伍未标明：' + unknownNames.join('、')] : []), ...(official ? [outcome] : []), result];
+  const near = teamNames[0].length > teamNames[1].length ? 0 : 1;
+  const far = 1 - near;
+  const outcomes = scoreOutcomes(...score);
+  const groups = [near, far].filter(index => teamNames[index].length).map(index => ({
+    names: teamNames[index], result: outcomes[index], points: score[index]
+  }));
+  const separated = groups.length === 2;
+  if (unknownNames.length) groups.push({names:unknownNames, result:outcomes[0] === 'tie' ? 'tie' : null});
+  const result = official ? (m.fullScoreboard ? '完整战报' : '个人摘要') : '个人截图';
+  const detail = [m.map, `${score[far]} 比 ${score[near]}`, ...groups.map(group =>
+    `${group.names.join('、')} ${resultWords[group.result] || '队伍未标明'}${separated && group.points != null ? ' ' + group.points + ' 分' : ''}`
+  ), result];
   return `<button class="match-row${compact?' compact-match':''}" data-${official?'match':'record'}="${esc(m.id)}" aria-label="${esc(detail.join('，'))}">
     <span class="match-time">${matchClock(m.date)}</span>
     <span class="match-map"><strong>${esc(m.map)}</strong>${badge(m.platform)}</span>
-    <span class="match-versus">${team(teamNames[0],0)}${scoreLine(...score)}${team(teamNames[1],1)}
-      ${unknownNames.length ? `<span class="match-unassigned">队伍未标明 · ${esc(unknownNames.join('、'))}</span>` : ''}
+    ${scoreLine(score[far],score[near])}
+    <span class="match-roster">
+      ${groups.map(group => `<span class="match-team">
+        <span class="match-team-result">${group.result ? resultBadge(group.result) : '<span class="match-unassigned">队伍未标明</span>'}${separated && group.points != null ? `<small>${group.points} 分</small>` : ''}</span>
+        <span class="match-team-names">${group.names.map(name => `<span>${esc(name)}</span>`).join('')}</span>
+      </span>`).join('')}
     </span>
-    <span class="match-kind ${official?'':esc(m.result)}">${result}</span>
+    <span class="match-kind">${result}</span>
     <span class="row-arrow" aria-hidden="true">›</span>
   </button>`;
 }
